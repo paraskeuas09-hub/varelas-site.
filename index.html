@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="el">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f3eb">
+  <title>ΒΑΡΕΛΑΣ — Εβδομαδιαίος πίνακας</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Kalam:wght@400;700&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="wordmark" href="#" aria-label="Βαρελάς αρχική">
+        <svg class="crown" viewBox="0 0 70 42" aria-hidden="true"><path d="M7 31 3 8l17 14L34 3l13 19L65 8l-5 23Z M10 37Q35 33 61 37"/></svg>
+        <span>ΒΑΡΕΛΑΣ</span>
+        <svg class="swash" viewBox="0 0 300 18" aria-hidden="true"><path d="M4 13Q145 -5 296 11"/></svg>
+      </a>
+      <button class="admin-open" id="adminOpen" type="button" aria-label="Άνοιγμα διαχείρισης">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 20 6v5c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6Z"/><path d="m9 12 2 2 4-5"/></svg>
+        Διαχείριση
+      </button>
+    </header>
+
+    <section class="intro">
+      <p class="eyebrow"><span></span> ΕΒΔΟΜΑΔΙΑΙΟΣ ΠΙΝΑΚΑΣ ΠΡΟΪΟΝΤΩΝ <span></span></p>
+      <h1>Διάλεξε, τσέκαρε, έτοιμο.</h1>
+      <p class="subline">Γράψε το όνομά σου και δήλωσε τι αναλαμβάνεις.</p>
+      <div class="weekline"><span class="live-dot"></span><span id="weekLabel">Τρέχουσα εβδομάδα</span></div>
+    </section>
+
+    <section id="products" class="products" aria-live="polite">
+      <div class="loading">Φορτώνει ο πίνακας…</div>
+    </section>
+
+    <footer>
+      <svg class="refresh-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M26 11A11 11 0 0 0 6 9L3 12"/><path d="M3 5v7h7M6 21a11 11 0 0 0 20 2l3-3"/><path d="M29 27v-7h-7"/></svg>
+      <span>Νέα εβδομάδα κάθε Κυριακή!</span>
+    </footer>
+    <p class="tiny-note">Οι επιλογές ανανεώνονται αυτόματα στην αρχή κάθε Κυριακής.</p>
+  </main>
+
+  <div class="modal-backdrop" id="adminModal" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+      <button class="modal-close" id="adminClose" aria-label="Κλείσιμο">×</button>
+      <div class="modal-mark">✳</div>
+      <p class="eyebrow">ΜΟΝΟ ΓΙΑ ΔΙΑΧΕΙΡΙΣΤΗ</p>
+      <h2 id="adminTitle">Ρυθμίσεις αποθέματος</h2>
+      <form id="loginForm" class="login-form">
+        <label>Email διαχειριστή<input id="adminEmail" type="email" autocomplete="username" required placeholder="email@example.com"></label>
+        <label>Κωδικός<input id="adminPassword" type="password" autocomplete="current-password" required placeholder="••••••••"></label>
+        <button class="solid-btn" type="submit">Σύνδεση</button>
+        <p class="form-message" id="loginMessage"></p>
+      </form>
+      <div id="adminControls" hidden>
+        <p class="admin-hint">Κλείσε τη διαθεσιμότητα όταν ένα προϊόν δεν έχει απόθεμα. Δεν θα εμφανίζεται πλέον στη λίστα επιλογών.</p>
+        <div id="stockControls" class="stock-controls"></div>
+        <button class="text-btn" id="logoutBtn" type="button">Αποσύνδεση</button>
+      </div>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
